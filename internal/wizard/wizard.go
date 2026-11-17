@@ -58,7 +58,7 @@ func init() {
 }
 
 func Start() error {
-	fmt.Printf("\nRunning the wizard...\n\n")
+	fmt.Printf(welcomeMessage)
 	
 	var err error
 	switch runtime.GOOS {
