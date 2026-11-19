@@ -57,16 +57,24 @@ func Init() (*Config, error) {
 	flag.Usage = func() {
 		cliOutput := flag.CommandLine.Output()
 
-		fmt.Fprintln(cliOutput, `psurf - a tiny terminal utility for fast directory navigating
+		fmt.Fprintln(cliOutput, `A tiny terminal utility for fast directory navigation.
 
 Usage: psurf [subcommand] [options]... [path]
-
-Arguments:
-  [subcommand] Used for calling auxilirary actions. If this is left out, Pathsurfer will start normally.
-  [path]       Assuming no subcommand has been provided, Pathsurfer will start in this path.
   
 Subcommands:
-  +wizard      A convenient setup helper for integrating pathsurfer into your system
+  +wizard  A convenient setup helper for integrating pathsurfer into your system.
+  +version Prints version information.
+  +help    Shows this help page.
+
+Examples:
+
+  Start in ~/code:
+  
+    psurf ~/code
+  
+  Start the initial wizard:
+  
+    psurf +wizard
 
 Options:`)
 		flag.PrintDefaults()
