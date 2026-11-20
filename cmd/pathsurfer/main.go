@@ -93,14 +93,14 @@ var ChainableKeybindings = map[string][]keybinding{
 }
 
 func main() {
-	if err := handleSubcommands(); err != nil {
-		fmt.Println(err)
-		os.Exit(1)
-	}
-
 	config, err := conf.Init()
 	if err != nil {
 		log.Fatalf("Failed to boot up: %v", err)
+	}
+	
+	if err := handleSubcommands(); err != nil {
+		fmt.Println(err)
+		os.Exit(1)
 	}
 
 	logDir := filepath.Dir(config.LogFilePath)
@@ -176,26 +176,26 @@ func main() {
 	defer screen.Fini()
 
 	m = handleDirectoryChange(m, config)
-	render(m, config)
+	render(m, screen, config)
 	pathToPrint := ""
 
 	running := true
 	for running {
-		ev := <-screen.EventQ()
+		event := <-screen.EventQ()
 
-		switch ev := ev.(type) {
+		switch event := event.(type) {
 		case *tcell.EventResize:
 			drawFileList(m, screen, config)
 			drawShortHelpLine(screen)
 			screen.Show()
 
-			render(m, config)
+			render(m, screen, config)
 
 		case *tcell.EventKey:
-			slog.Debug("main loop", "keyRune", ev.Str(), "keyString", string(ev.Str()), "currMode", m.currMode, "positionHistory", m.positionHistory)
+			slog.Debug("main loop", "keyRune", event.Str(), "keyString", string(event.Str()), "currMode", m.currMode, "positionHistory", m.positionHistory)
 
 			var err error
-			m, err = handleKeyPress(m, ev, config)
+			m, err = handleKeyPress(m, event, config)
 			if err != nil {
 				m.globalErr = err
 			}
@@ -206,7 +206,7 @@ func main() {
 				break
 			}
 
-			render(m, config)
+			render(m, screen, config)
 		}
 	}
 
@@ -912,6 +912,9 @@ func handleSubcommands() error {
 		return wizard.Start()
 	case "+version":
 		conf.PrintVersion()
+		os.Exit(0)
+	case "+help":
+		flag.Usage()
 		os.Exit(0)
 	default:
 		return nil
