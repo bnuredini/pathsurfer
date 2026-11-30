@@ -5,7 +5,17 @@
     "request": "launch",
     "mode": "debug",
     "program": "./cmd/pathsurfer",
-    "args": [],
+    "args": [""],
+    "buildFlags": [],
+    "env": {}
+  },
+  {
+    "adapter": "Delve",
+    "label": "Pathsurfer Wizard (Debug)",
+    "request": "launch",
+    "mode": "debug",
+    "program": "./cmd/pathsurfer",
+    "args": ["+wizard"],
     "buildFlags": [],
     "env": {}
   }
