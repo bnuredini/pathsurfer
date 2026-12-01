@@ -61,22 +61,31 @@ func Init() (*Config, error) {
 
 Usage: psurf [subcommand] [options]... [path]
   
-Subcommands:
+SUBCOMMANDS:
   +wizard  A convenient setup helper for integrating pathsurfer into your system.
   +version Prints version information.
   +help    Shows this help page.
 
-Examples:
-
+EXAMPLES:
   Start in ~/code:
+    
+  `+"```"+`
+  psurf ~/code
+  `+"```"+`
   
-    psurf ~/code
+  Start in the current directory:  
   
+  `+"```"+`
+  psurf
+  `+"```"+`
+     
   Start the initial wizard:
-  
-    psurf +wizard
+    
+  `+"```"+`
+  psurf +wizard
+  `+"```"+`
 
-Options:`)
+OPTIONS:`)
 		flag.PrintDefaults()
 	}
 
